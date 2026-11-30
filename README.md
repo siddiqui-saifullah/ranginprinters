@@ -27,7 +27,7 @@ ranginprinters/
 ├── js/
 │   └── main.js
 └── images/
-    ├── grawity-logo.svg
+    ├── grawity-logo.png
     ├── visiting-card-gold-foil.svg
     ├── visiting-card-spot-uv.svg
     ├── acrylic-wedding-suite.svg
