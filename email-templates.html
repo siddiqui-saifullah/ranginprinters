@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>EmailJS HTML Templates - Rangin Printers</title>
+</head>
+<body style="font-family: Arial, sans-serif; background-color: #f1f5f9; padding: 20px;">
+
+<!-- =========================================================================
+     TEMPLATE 1: ADMIN LEAD NOTIFICATION (To: orders@ranginprinters.com)
+     EmailJS Settings:
+     - Template Name: Admin Lead Notification
+     - To Email: orders@ranginprinters.com (or your email)
+     - Subject: 🔔 New Lead: {{product_type}} from {{user_name}} ({{quantity}})
+     ========================================================================= -->
+<div style="max-width: 600px; margin: 0 auto; background-color: #ffffff; border-radius: 8px; overflow: hidden; border: 1px solid #e2e8f0; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+  <!-- Header -->
+  <div style="background-color: #0f172a; padding: 24px 30px; text-align: left;">
+    <h1 style="margin: 0; color: #ffffff; font-size: 20px; font-weight: 800; letter-spacing: -0.5px;">Rangin Printers</h1>
+    <p style="margin: 4px 0 0; color: #94a3b8; font-size: 12px;">Production Desk • New Website Inquiry</p>
+  </div>
+
+  <!-- Body -->
+  <div style="padding: 30px;">
+    <div style="background-color: #ecfdf5; border-left: 4px solid #059669; padding: 12px 16px; margin-bottom: 24px; border-radius: 4px;">
+      <p style="margin: 0; color: #065f46; font-size: 14px; font-weight: bold;">✓ New Print Quote Request Received</p>
+    </div>
+
+    <h2 style="font-size: 16px; color: #0f172a; margin-top: 0; margin-bottom: 16px; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px;">Customer Contact Information</h2>
+    
+    <table style="width: 100%; border-collapse: collapse; font-size: 14px; margin-bottom: 24px;">
+      <tr>
+        <td style="padding: 8px 0; color: #64748b; width: 140px;">Customer Name:</td>
+        <td style="padding: 8px 0; color: #0f172a; font-weight: bold;">{{user_name}}</td>
+      </tr>
+      <tr>
+        <td style="padding: 8px 0; color: #64748b;">Phone / WhatsApp:</td>
+        <td style="padding: 8px 0; color: #0f172a; font-weight: bold;">
+          <a href="tel:{{user_phone}}" style="color: #0f172a; text-decoration: none;">{{user_phone}}</a>
+          &nbsp;•&nbsp;
+          <a href="https://wa.me/{{user_phone}}" style="color: #059669; font-weight: bold; text-decoration: underline;" target="_blank">Open in WhatsApp</a>
+        </td>
+      </tr>
+      <tr>
+        <td style="padding: 8px 0; color: #64748b;">Email Address:</td>
+        <td style="padding: 8px 0; color: #0f172a;">
+          <a href="mailto:{{user_email}}" style="color: #0284c7; text-decoration: underline;">{{user_email}}</a>
+        </td>
+      </tr>
+    </table>
+
+    <h2 style="font-size: 16px; color: #0f172a; margin-top: 0; margin-bottom: 16px; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px;">Order Specifications</h2>
+    
+    <table style="width: 100%; border-collapse: collapse; font-size: 14px; margin-bottom: 24px;">
+      <tr>
+        <td style="padding: 8px 0; color: #64748b; width: 140px;">Product Type:</td>
+        <td style="padding: 8px 0; color: #0f172a; font-weight: bold;">{{product_type}}</td>
+      </tr>
+      <tr>
+        <td style="padding: 8px 0; color: #64748b;">Quantity:</td>
+        <td style="padding: 8px 0; color: #0f172a; font-weight: bold;">{{quantity}}</td>
+      </tr>
+      <tr>
+        <td style="padding: 8px 0; color: #64748b;">Timeline:</td>
+        <td style="padding: 8px 0; color: #0f172a;">{{timeline}}</td>
+      </tr>
+      <tr>
+        <td style="padding: 8px 0; color: #64748b; vertical-align: top;">Notes / Specs:</td>
+        <td style="padding: 8px 0; color: #334155; line-height: 1.5; background-color: #f8fafc; padding: 12px; border-radius: 6px; border: 1px solid #e2e8f0;">
+          {{message}}
+        </td>
+      </tr>
+    </table>
+
+    <!-- Quick Action CTA -->
+    <div style="text-align: center; margin-top: 30px;">
+      <a href="https://wa.me/{{user_phone}}?text=Hi%20{{user_name}}%2C%20thank%20you%20for%20contacting%20Rangin%20Printers.%20Regarding%20your%20inquiry%20for%20{{product_type}}..." 
+         style="background-color: #059669; color: #ffffff; padding: 12px 24px; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 14px; display: inline-block;">
+        💬 Reply via WhatsApp to {{user_name}}
+      </a>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div style="background-color: #f8fafc; border-top: 1px solid #e2e8f0; padding: 16px 30px; text-align: center; font-size: 12px; color: #64748b;">
+    Rangin Printers Plant • Plot 42, Okhla Industrial Area Phase II, New Delhi 110020<br>
+    Website managed by <a href="https://grawity.in" style="color: #0284c7; text-decoration: none; font-weight: bold;">Grawity</a>
+  </div>
+</div>
+
+<br><br><hr style="border: 1px dashed #cbd5e1; margin: 40px 0;"><br>
+
+<!-- =========================================================================
+     TEMPLATE 2: CUSTOMER CONFIRMATION (To: {{user_email}})
+     EmailJS Settings:
+     - Template Name: Customer Confirmation Auto-Reply
+     - To Email: {{user_email}}
+     - Subject: We Received Your Printing Request! - Rangin Printers
+     ========================================================================= -->
+<div style="max-width: 600px; margin: 0 auto; background-color: #ffffff; border-radius: 8px; overflow: hidden; border: 1px solid #e2e8f0; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+  <!-- Header -->
+  <div style="background-color: #0f172a; padding: 28px 30px; text-align: left;">
+    <h1 style="margin: 0; color: #ffffff; font-size: 22px; font-weight: 800; letter-spacing: -0.5px;">Rangin Printers</h1>
+    <p style="margin: 6px 0 0; color: #fbbf24; font-size: 13px; font-weight: 600;">Commercial Offset &amp; Luxury Print Studio</p>
+  </div>
+
+  <!-- Body -->
+  <div style="padding: 32px 30px;">
+    <h2 style="font-size: 18px; color: #0f172a; margin-top: 0; margin-bottom: 12px;">Hello {{user_name}},</h2>
+    <p style="font-size: 14px; color: #475569; line-height: 1.6; margin-top: 0; margin-bottom: 20px;">
+      Thank you for contacting <strong>Rangin Printers</strong>. We have received your printing inquiry, and our pre-press production team in Okhla is currently reviewing your project details.
+    </p>
+
+    <!-- Summary Box -->
+    <div style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 20px; margin-bottom: 24px;">
+      <h3 style="margin: 0 0 12px; font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px; color: #0f172a;">Your Inquiry Summary:</h3>
+      <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+        <tr>
+          <td style="padding: 6px 0; color: #64748b; width: 130px;">Selected Product:</td>
+          <td style="padding: 6px 0; color: #0f172a; font-weight: bold;">{{product_type}}</td>
+        </tr>
+        <tr>
+          <td style="padding: 6px 0; color: #64748b;">Target Quantity:</td>
+          <td style="padding: 6px 0; color: #0f172a; font-weight: bold;">{{quantity}}</td>
+        </tr>
+        <tr>
+          <td style="padding: 6px 0; color: #64748b;">Urgency:</td>
+          <td style="padding: 6px 0; color: #0f172a;">{{timeline}}</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- What Happens Next -->
+    <h3 style="font-size: 15px; color: #0f172a; margin-bottom: 10px;">What Happens Next?</h3>
+    <ol style="font-size: 13px; color: #475569; line-height: 1.7; padding-left: 20px; margin-top: 0; margin-bottom: 24px;">
+      <li><strong>Pre-Press Audit:</strong> Our production specialist checks paper board GSM options, foil stamping dies, and machine schedules.</li>
+      <li><strong>Formal Rate &amp; Proof:</strong> We will send you an itemized quotation and digital proof directly on WhatsApp or Email within 15–30 minutes during shop hours.</li>
+    </ol>
+
+    <!-- Instant WhatsApp Help -->
+    <div style="background-color: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 8px; padding: 16px 20px; text-align: center; margin-bottom: 24px;">
+      <p style="margin: 0 0 10px; font-size: 13px; color: #065f46; font-weight: 600;">
+        Need instant assistance or have ready vector files?
+      </p>
+      <a href="https://wa.me/919876543210?text=Hi%20Rangin%20Printers%2C%20I%20just%20submitted%20a%20quote%20request%20under%20the%20name%20{{user_name}}." 
+         style="background-color: #059669; color: #ffffff; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 13px; display: inline-block;">
+        💬 Chat Directly with Production Head (+91 98765 43210)
+      </a>
+    </div>
+
+    <p style="font-size: 13px; color: #64748b; margin: 0; line-height: 1.5;">
+      Warm regards,<br>
+      <strong>Production Desk</strong><br>
+      Rangin Printers • Okhla Industrial Area Phase II, New Delhi
+    </p>
+  </div>
+
+  <!-- Footer -->
+  <div style="background-color: #0f172a; padding: 20px 30px; text-align: center; font-size: 11px; color: #94a3b8;">
+    © 2026 Rangin Printers (ranginprinters.com). All rights reserved.<br>
+    Plot 42, Okhla Industrial Area, Phase II, New Delhi 110020 • Phone: +91 98765 43210<br>
+    Website managed by <a href="https://grawity.in" style="color: #38bdf8; text-decoration: none;">Grawity</a>
+  </div>
+</div>
+
+</body>
+</html>

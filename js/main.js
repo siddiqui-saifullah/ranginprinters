@@ -7,14 +7,15 @@
 // EMAILJS CONFIGURATION
 // To connect your free EmailJS account (https://www.emailjs.com):
 // 1. Go to Email Services -> Add New Service (e.g., Gmail) -> Copy Service ID
-// 2. Go to Email Templates -> Create New Template -> Copy Template ID
+// 2. Go to Email Templates -> Create Template -> Copy Template ID
 // 3. Go to Account Settings -> API Keys -> Copy Public Key
-// Paste the 3 keys below:
+// See email-templates.html for ready-to-copy HTML designs!
 // ============================================================================
 const EMAILJS_CONFIG = {
-  publicKey: "YOUR_PUBLIC_KEY",      // e.g. "XyZ123abc456"
-  serviceId: "YOUR_SERVICE_ID",      // e.g. "service_ragin"
-  templateId: "YOUR_TEMPLATE_ID"     // e.g. "template_leads"
+  publicKey: "YOUR_PUBLIC_KEY",              // e.g. "XyZ123abc456"
+  serviceId: "YOUR_SERVICE_ID",              // e.g. "service_rangin"
+  templateId: "YOUR_ADMIN_TEMPLATE_ID",      // Template 1: Admin Notification
+  customerTemplateId: ""                     // Template 2 (Optional): Auto-reply to customer
 };
 
 document.addEventListener('DOMContentLoaded', function () {
@@ -109,10 +110,25 @@ document.addEventListener('DOMContentLoaded', function () {
       }
 
       if (isConfigured) {
-        // Send email via EmailJS
+        // Send Admin Notification email via EmailJS
         emailjs.sendForm(EMAILJS_CONFIG.serviceId, EMAILJS_CONFIG.templateId, quoteForm)
           .then(function () {
-            showAlert('✓ <strong>Thank you!</strong> Your inquiry has been emailed to our production desk. Our team will contact you shortly.', 'success');
+            // Optional: Also send Customer Auto-Reply Confirmation if configured
+            if (EMAILJS_CONFIG.customerTemplateId) {
+              emailjs.send(EMAILJS_CONFIG.serviceId, EMAILJS_CONFIG.customerTemplateId, {
+                user_name: data.name,
+                user_email: data.email,
+                user_phone: data.phone,
+                product_type: data.product,
+                quantity: data.quantity,
+                timeline: data.timeline,
+                message: data.notes
+              }).catch(function (err) {
+                console.warn('Customer auto-reply error:', err);
+              });
+            }
+
+            showAlert('✓ <strong>Thank you!</strong> Your inquiry has been emailed to our production desk. A confirmation has been sent to your email.', 'success');
             quoteForm.reset();
             if (submitBtn) {
               submitBtn.disabled = false;
