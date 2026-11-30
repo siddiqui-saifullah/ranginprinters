@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" width="100%" height="100%">
+  <defs>
+    <linearGradient id="pressSteel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="50%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="cmykGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06B6D4"/>
+      <stop offset="33%" stop-color="#EC4899"/>
+      <stop offset="66%" stop-color="#FACC15"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="480" fill="#0B132B"/>
+
+  <!-- Workshop Background Grid & Lighting -->
+  <g stroke="#1E293B" stroke-width="1" opacity="0.4">
+    <line x1="0" y1="360" x2="800" y2="360"/>
+    <line x1="100" y1="0" x2="100" y2="480"/>
+    <line x1="300" y1="0" x2="300" y2="480"/>
+    <line x1="500" y1="0" x2="500" y2="480"/>
+    <line x1="700" y1="0" x2="700" y2="480"/>
+  </g>
+
+  <!-- Industrial Floor -->
+  <rect y="360" width="800" height="120" fill="#0F172A"/>
+  <line x1="0" y1="360" x2="800" y2="360" stroke="#334155" stroke-width="2"/>
+
+  <!-- Heidelberg Press Silhouette & Modular Units -->
+  <!-- Unit 1 - Feeder -->
+  <rect x="100" y="200" width="110" height="160" rx="4" fill="url(#pressSteel)" stroke="#475569" stroke-width="2"/>
+  <rect x="115" y="220" width="80" height="60" rx="3" fill="#0F172A" stroke="#38BDF8" stroke-width="1"/>
+  <text x="155" y="255" font-family="-apple-system, sans-serif" font-size="11" font-weight="700" fill="#38BDF8" text-anchor="middle">FEEDER</text>
+
+  <!-- Unit 2 - Cyan Printing Tower -->
+  <rect x="225" y="160" width="100" height="200" rx="4" fill="url(#pressSteel)" stroke="#475569" stroke-width="2"/>
+  <circle cx="275" cy="220" r="28" fill="#0F172A" stroke="#06B6D4" stroke-width="3"/>
+  <circle cx="275" cy="220" r="14" fill="#06B6D4" opacity="0.6"/>
+  <text x="275" y="280" font-family="-apple-system, sans-serif" font-size="10" font-weight="800" fill="#06B6D4" text-anchor="middle">CYAN TOWER</text>
+
+  <!-- Unit 3 - Magenta Printing Tower -->
+  <rect x="340" y="160" width="100" height="200" rx="4" fill="url(#pressSteel)" stroke="#475569" stroke-width="2"/>
+  <circle cx="390" cy="220" r="28" fill="#0F172A" stroke="#EC4899" stroke-width="3"/>
+  <circle cx="390" cy="220" r="14" fill="#EC4899" opacity="0.6"/>
+  <text x="390" y="280" font-family="-apple-system, sans-serif" font-size="10" font-weight="800" fill="#EC4899" text-anchor="middle">MAGENTA TOWER</text>
+
+  <!-- Unit 4 - Yellow Printing Tower -->
+  <rect x="455" y="160" width="100" height="200" rx="4" fill="url(#pressSteel)" stroke="#475569" stroke-width="2"/>
+  <circle cx="505" cy="220" r="28" fill="#0F172A" stroke="#FACC15" stroke-width="3"/>
+  <circle cx="505" cy="220" r="14" fill="#FACC15" opacity="0.6"/>
+  <text x="505" y="280" font-family="-apple-system, sans-serif" font-size="10" font-weight="800" fill="#FACC15" text-anchor="middle">YELLOW TOWER</text>
+
+  <!-- Unit 5 - Black & Coating Tower -->
+  <rect x="570" y="160" width="115" height="200" rx="4" fill="url(#pressSteel)" stroke="#475569" stroke-width="2"/>
+  <circle cx="627" cy="220" r="28" fill="#0F172A" stroke="#F8FAFC" stroke-width="3"/>
+  <circle cx="627" cy="220" r="14" fill="#F8FAFC" opacity="0.4"/>
+  <text x="627" y="280" font-family="-apple-system, sans-serif" font-size="10" font-weight="800" fill="#F8FAFC" text-anchor="middle">KEY / COATER</text>
+
+  <!-- Continuous Paper Web passing through -->
+  <path d="M 60 290 L 740 290" stroke="#FFFFFF" stroke-width="4" stroke-opacity="0.9"/>
+  <rect x="60" y="286" width="680" height="4" fill="url(#cmykGrad)"/>
+
+  <!-- Heidelberg Branding on unit -->
+  <rect x="225" y="125" width="460" height="28" rx="3" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+  <text x="455" y="144" font-family="-apple-system, sans-serif" font-size="12" font-weight="900" fill="#F8FAFC" text-anchor="middle" letter-spacing="3">HEIDELBERG SPEEDMASTER XL 106 • OKHLA FACILITY</text>
+
+  <!-- Plant Specs Badge -->
+  <rect x="30" y="30" width="230" height="42" rx="8" fill="#0F172A" stroke="#334155" stroke-width="1"/>
+  <text x="45" y="56" font-family="-apple-system, sans-serif" font-size="12" font-weight="700" fill="#F8FAFC">18,000 Sheets / Hour</text>
+  <text x="180" y="56" font-family="-apple-system, sans-serif" font-size="10" font-weight="600" fill="#38BDF8">| ±0.02mm</text>
+</svg>

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="uvCardBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="uvShine" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.8"/>
+      <stop offset="50%" stop-color="#818CF8" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#C084FC" stop-opacity="0.8"/>
+    </linearGradient>
+    <filter id="spotShadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="16" stdDeviation="18" flood-color="#000000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="500" fill="#0B132B"/>
+
+  <!-- Geometric Grid Backing -->
+  <g stroke="#1E293B" stroke-width="1" opacity="0.6">
+    <circle cx="400" cy="250" r="180" fill="none"/>
+    <circle cx="400" cy="250" r="120" fill="none"/>
+    <circle cx="400" cy="250" r="60" fill="none"/>
+    <line x1="150" y1="250" x2="650" y2="250"/>
+  </g>
+
+  <!-- Angled Back Card -->
+  <g transform="translate(430, 245) rotate(12) translate(-220, -130)" filter="url(#spotShadow)">
+    <rect width="440" height="260" rx="14" fill="#0F172A" stroke="#334155" stroke-width="1.5"/>
+    <rect x="60" y="60" width="320" height="140" rx="8" fill="#1E293B" opacity="0.5"/>
+    <text x="220" y="138" font-family="-apple-system, sans-serif" font-size="22" font-weight="900" fill="#64748B" text-anchor="middle" letter-spacing="4">STUDIO LABS</text>
+  </g>
+
+  <!-- Front Visiting Card (Matte + 3D Raised Spot UV) -->
+  <g transform="translate(365, 250) rotate(-5) translate(-220, -130)" filter="url(#spotShadow)">
+    <rect width="440" height="260" rx="14" fill="#0F172A" stroke="#334155" stroke-width="1.5"/>
+    
+    <!-- Raised 3D Spot UV Gloss Effect Shapes -->
+    <path d="M 0 0 L 160 0 L 80 260 L 0 260 Z" fill="url(#uvShine)" opacity="0.12"/>
+    <circle cx="340" cy="80" r="45" fill="none" stroke="url(#uvShine)" stroke-width="4" opacity="0.75"/>
+    <circle cx="340" cy="80" r="25" fill="url(#uvShine)" opacity="0.4"/>
+
+    <!-- Brand Typography -->
+    <text x="42" y="65" font-family="-apple-system, sans-serif" font-size="22" font-weight="900" fill="#F8FAFC" letter-spacing="-0.5">KAVITA SHARMA</text>
+    <text x="42" y="86" font-family="-apple-system, sans-serif" font-size="11" font-weight="600" fill="#38BDF8" letter-spacing="1.5">CHIEF ARCHITECT &amp; DESIGNER</text>
+    
+    <line x1="42" y1="110" x2="280" y2="110" stroke="#334155" stroke-width="1"/>
+    
+    <text x="42" y="145" font-family="-apple-system, sans-serif" font-size="11" font-weight="500" fill="#94A3B8">kavita@archistudio.design</text>
+    <text x="42" y="170" font-family="-apple-system, sans-serif" font-size="11" font-weight="500" fill="#94A3B8">+91 97110 54321</text>
+    <text x="42" y="195" font-family="-apple-system, sans-serif" font-size="11" font-weight="500" fill="#94A3B8">DLF Cyber City, Tower B, Gurugram</text>
+
+    <!-- Raised UV gloss Badge -->
+    <g transform="translate(290, 195)">
+      <rect width="115" height="28" rx="14" fill="#1E293B" stroke="#38BDF8" stroke-width="1"/>
+      <text x="57" y="18" font-family="-apple-system, sans-serif" font-size="9" font-weight="800" fill="#38BDF8" text-anchor="middle" letter-spacing="1">3D RAISED UV</text>
+    </g>
+  </g>
+
+  <!-- Tag overlay -->
+  <rect x="24" y="24" width="190" height="34" rx="8" fill="#0F172A" stroke="#334155" stroke-width="1"/>
+  <circle cx="42" cy="41" r="5" fill="#38BDF8"/>
+  <text x="56" y="45" font-family="-apple-system, sans-serif" font-size="11" font-weight="700" fill="#F8FAFC">400 GSM + Spot UV</text>
+</svg>
