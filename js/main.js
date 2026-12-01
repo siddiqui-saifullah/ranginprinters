@@ -12,9 +12,9 @@
 // See email-templates.html for ready-to-copy HTML designs!
 // ============================================================================
 const EMAILJS_CONFIG = {
-  publicKey: "YOUR_PUBLIC_KEY",              // e.g. "XyZ123abc456"
-  serviceId: "YOUR_SERVICE_ID",              // e.g. "service_rangin"
-  templateId: "YOUR_ADMIN_TEMPLATE_ID",      // Template 1: Admin Notification
+  publicKey: "SJtg0Qmii7aqFmpBH",            // EmailJS Public Key
+  serviceId: "service_42gxs5i",              // EmailJS Service ID
+  templateId: "template_ubiuqjk",            // Template 1: Admin Notification
   customerTemplateId: ""                     // Template 2 (Optional): Auto-reply to customer
 };
 
@@ -100,9 +100,12 @@ document.addEventListener('DOMContentLoaded', function () {
       }
 
       var isConfigured = typeof emailjs !== 'undefined' &&
+                         EMAILJS_CONFIG.publicKey &&
                          EMAILJS_CONFIG.publicKey !== 'YOUR_PUBLIC_KEY' &&
+                         EMAILJS_CONFIG.serviceId &&
                          EMAILJS_CONFIG.serviceId !== 'YOUR_SERVICE_ID' &&
-                         EMAILJS_CONFIG.templateId !== 'YOUR_TEMPLATE_ID';
+                         EMAILJS_CONFIG.templateId &&
+                         EMAILJS_CONFIG.templateId !== 'YOUR_ADMIN_TEMPLATE_ID';
 
       if (submitBtn) {
         submitBtn.disabled = true;
@@ -128,7 +131,10 @@ document.addEventListener('DOMContentLoaded', function () {
               });
             }
 
-            showAlert('✓ <strong>Thank you!</strong> Your inquiry has been emailed to our production desk. A confirmation has been sent to your email.', 'success');
+            var successMsg = EMAILJS_CONFIG.customerTemplateId
+              ? '✓ <strong>Thank you!</strong> Your inquiry has been emailed to our production desk. A confirmation has been sent to your email.'
+              : '✓ <strong>Thank you!</strong> Your inquiry has been emailed to our production desk. Our team will contact you shortly.';
+            showAlert(successMsg, 'success');
             quoteForm.reset();
             if (submitBtn) {
               submitBtn.disabled = false;
